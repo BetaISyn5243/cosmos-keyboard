@@ -1,0 +1,5 @@
+#include "cosmotylv1.dtsi"
+
+&encoder0 {
+    status = "okay";
+};

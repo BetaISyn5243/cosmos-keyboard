@@ -1,0 +1,5 @@
+config SHIELD_COSMOTYLV1_LEFT
+    def_bool $(shields_list_contains,cosmotylv1_left)
+
+config SHIELD_COSMOTYLV1_RIGHT
+    def_bool $(shields_list_contains,cosmotylv1_right)

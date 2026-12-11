@@ -1,0 +1,26 @@
+if SHIELD_COSMOTYLV1_LEFT
+
+config ZMK_KEYBOARD_NAME
+    default "Cosmos L"
+
+config ZMK_SPLIT_ROLE_CENTRAL
+    default y
+
+endif
+
+if SHIELD_COSMOTYLV1_RIGHT
+
+config ZMK_KEYBOARD_NAME
+    default "Cosmos R"
+
+endif
+
+if SHIELD_COSMOTYLV1_LEFT || SHIELD_COSMOTYLV1_RIGHT
+
+config ZMK_SPLIT
+    default y
+
+config ZMK_SLEEP
+    default y
+
+endif

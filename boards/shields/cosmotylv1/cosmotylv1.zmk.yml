@@ -1,0 +1,14 @@
+file_format: "1"
+id: cosmotylv1
+name: Cosmos
+type: shield
+url: https://github.com/BetaISyn5243/cosmos-keyboard
+requires: [pro_micro]
+features:
+  - keys
+  - studio
+  - split
+  - encoders
+siblings:
+  - cosmotylv1_left
+  - cosmotylv1_right

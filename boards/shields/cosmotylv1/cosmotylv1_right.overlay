@@ -1,0 +1,44 @@
+#include "cosmotylv1.dtsi"
+
+/*
+ * Right half, wired in Pro Micro D# pad order (GPIO numbers from the clone's silkscreen):
+ *   ROW: D2 D3 D4 D5 D6
+ *   COL: D7 D8 D9 D10 D11 D12 + click D15
+ *   EC11 A/B: SDA1 (D13) / SCL1 (D14)
+ *
+ * The left half uses a different pin map (cosmotylv1.dtsi).
+ *
+ * col-offset=7: local COL0-6 map to global COL7-13, the right block of the keymap (pos 35-69).
+ * Without it the right half types the left half's keys (same pattern as the Corne right overlay).
+ */
+&cosmotylv1_transform {
+    col-offset = <7>;
+};
+
+&kscan0 {
+    row-gpios
+        = <&gpio0 17 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> /* D2  017 P0.17 */
+        , <&gpio0 20 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> /* D3  020 P0.20 */
+        , <&gpio0 22 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> /* D4  022 P0.22 */
+        , <&gpio0 24 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> /* D5  024 P0.24 */
+        , <&gpio1 0 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* D6  100 P1.00 ROW4 */
+        ;
+
+    /* Physical column order is D12 (near the centre) to D7 (outer pinky):
+     * the assumed D7..D12 order turned out reversed when tested. */
+    col-gpios
+        = <&gpio1 11 GPIO_ACTIVE_HIGH> /* D12 111 P1.11  COL0 inner */
+        , <&gpio0 10 GPIO_ACTIVE_HIGH> /* D11 010 P0.10 */
+        , <&gpio0 9  GPIO_ACTIVE_HIGH> /* D10 009 P0.09  NFC1 */
+        , <&gpio1 6  GPIO_ACTIVE_HIGH> /* D9  106 P1.06 */
+        , <&gpio1 4  GPIO_ACTIVE_HIGH> /* D8  104 P1.04 */
+        , <&gpio0 11 GPIO_ACTIVE_HIGH> /* D7  011 P0.11  COL5 pinky */
+        , <&gpio0 2  GPIO_ACTIVE_HIGH> /* D15 002 P0.02  COL6 EC11 click */
+        ;
+};
+
+&encoder0 {
+    a-gpios = <&gpio1 13 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>; /* D13 SDA1 113 P1.13 */
+    b-gpios = <&gpio1 15 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>; /* D14 SCL1 115 P1.15 */
+    status = "okay";
+};
